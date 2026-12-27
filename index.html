@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fifty Fifty Detail, Los Angeles</title>
+<meta name="claude:search" content="Sample website for a mobile car detailing business in Los Angeles. Visitors drag a slider to wash a dusty red car, scroll through a foam and rinse animation, compare prices by vehicle size, see which day the van is nearby, and fill in a booking form. Pool-blue stucco wall, palm shadows, candy red paint, yellow buttons.">
+<meta name="description" content="Mobile car detailing in Los Angeles. Hand wash, full detail, paint correction and ceramic coating at your home or work.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8fc6dd">
+<link rel="preload" as="font" type="font/woff2" href="fonts/anybody-latin-standard-normal.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <a class="mark" href="#hero" aria-label="Fifty Fifty Detail, back to top" translate="no"><span>Fifty</span><span>Fifty</span></a>
+  <nav id="menu" aria-label="Main">
+    <a href="#season">LA grime</a>
+    <a href="#wash">The wash</a>
+    <a href="#prices">Prices</a>
+    <a href="#route">Our route</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <a class="btn" href="#book">Book a detail</a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16"/><path d="M4 16h16"/></svg></button>
+</header>
+
+<main id="main">
+<section class="hero" id="hero" aria-label="Before and after">
+  <div class="pic dirty"><picture><source media="(max-aspect-ratio:4/5)" srcset="img/herom-dirty.webp" width="900" height="1660"><img src="img/hero-dirty.webp" width="2240" height="1260" alt="A red coupe parked against a blue stucco wall, covered in dried dust and grime" fetchpriority="high" draggable="false"></picture></div>
+  <div class="pic clean"><picture><source media="(max-aspect-ratio:4/5)" srcset="img/herom-clean.webp" width="900" height="1660"><img src="img/hero-clean.webp" width="2240" height="1260" alt="The same coupe washed, with glossy red paint" fetchpriority="high" draggable="false"></picture></div>
+  <div class="herotext">
+    <h1>Mobile detailing that takes LA off your paint</h1>
+    <p>We come to your home or work and wash, polish or coat your car there.</p>
+    <a class="btn big" href="#book">Book a detail</a>
+  </div>
+  <div class="split" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></i></div>
+  <label class="splitinput"><span>Drag to wash the car</span><input type="range" id="split" min="0" max="100" value="50" step="1" aria-label="How much of the car is washed" autocomplete="off"></label>
+</section>
+
+<section class="season wrap" id="season">
+  <div class="head">
+    <h2>What lands on your car, month by month</h2>
+    <p>Los Angeles has seasons. They just happen to your hood. Pick one to see the damage and how we undo it.</p>
+  </div>
+  <div class="cal">
+    <div class="months" id="months" aria-hidden="true"></div>
+    <div id="rows"></div>
+  </div>
+</section>
+
+<section class="wash" id="wash" aria-label="The wash, step by step">
+  <div class="stage">
+    <canvas id="film" width="1200" height="900" role="img" aria-label="Animation of the car being covered in foam, rinsed and dried"></canvas>
+    <div class="caps" id="caps"></div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="prices" id="prices">
+  <div class="wrap pricehead">
+    <h2>Pick the size of your car, see the price</h2>
+    <div class="sizes" id="sizes" role="group" aria-label="Vehicle size"></div>
+  </div>
+  <img class="topview" src="img/top.webp" width="2000" height="840" loading="lazy" alt="The clean red coupe seen from directly above">
+  <div class="wrap"><div id="menuRows"></div>
+  <p class="fine">Sample prices. Heavy pet hair, sand or mold is quoted after we see the car.</p></div>
+</section>
+
+<section class="beads" id="beads">
+  <img src="img/drops.webp" width="1600" height="1200" loading="lazy" alt="Round water beads standing on polished red paint above a headlight">
+  <div class="beadtext">
+    <h2>Water should stand up, not lie down</h2>
+    <p>Tight round beads mean the paint is sealed. Flat puddles usually mean the protection has worn off, or the paint needs a proper wash. Splash some water on your hood tonight and look.</p>
+  </div>
+</section>
+
+<section class="wheel wrap" id="wheel">
+  <figure class="flip" id="flip">
+    <img src="img/wheel-dirty.webp" width="1200" height="900" loading="lazy" alt="Front wheel caked in brown brake dust">
+    <img class="over" src="img/wheel-clean.webp" width="1200" height="900" loading="lazy" alt="The same wheel cleaned, with bright spokes and a black tire">
+  </figure>
+  <div>
+    <h2>The wheels get their own bucket</h2>
+    <p>Brake dust is hot metal. It sticks to the rim, then rusts there. We loosen it with an iron remover and brush behind every spoke, using water and mitts that never touch your paint.</p>
+    <button class="btn ghost" id="flipbtn" aria-pressed="false">Clean this wheel</button>
+  </div>
+</section>
+
+<section class="visit wrap" id="visit">
+  <h2>You need a parking spot. We bring the rest.</h2>
+  <dl>
+    <div><dt>Water</dt><dd>Our own tank, filtered so it dries without spots.</dd></div>
+    <div><dt>Power</dt><dd>A battery in the van. No cord through your window.</dd></div>
+    <div><dt>Runoff</dt><dd>A mat under the car catches the dirty water, so it stays out of the storm drain.</dd></div>
+    <div><dt>Room</dt><dd>About three feet on each side. A driveway, garage, office lot or quiet street works.</dd></div>
+    <div><dt>You</dt><dd>Hand over the key, then go back to your day. We text photos when it’s done.</dd></div>
+  </dl>
+</section>
+
+<section class="route" id="route">
+  <div class="wrap">
+    <div class="head"><h2>One van, one part of town a day</h2>
+    <p>Less time on the 405 means more time on your car. Find your neighborhood and choose it to start a booking.</p></div>
+    <div id="days"></div>
+  </div>
+</section>
+
+<section class="faq wrap" id="questions">
+  <h2>Questions people ask first</h2>
+  <div>
+    <details><summary>Can you detail in an apartment garage?</summary><p>Yes, if the building allows it. Ask your manager first. In a tight garage we use a rinseless wash, which needs only a couple of gallons of water.</p></details>
+    <details><summary>How long does it take?</summary><p>A hand wash takes about 90 minutes and a full detail about 5 hours. Paint correction and ceramic coating each take a full day. A coated car then has to stay dry overnight.</p></details>
+    <details><summary>Is a ceramic coating worth it?</summary><p>If you park outside and plan to keep the car, usually. It makes washing easier and slows sun damage. It won’t stop rock chips. If you garage the car or your lease ends soon, a good wax is enough.</p></details>
+    <details><summary>Will polishing remove every scratch?</summary><p>No. Polishing removes swirls and light marks in the clear coat. If your fingernail catches in the scratch, it needs a body shop, and we’ll tell you so.</p></details>
+    <details><summary>What if it rains?</summary><p>We move you to the next open day on your route at no charge. In a garage or carport we can usually still come.</p></details>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="ticket" aria-live="polite">
+      <h2>Book your detail</h2>
+      <p class="sum" id="sum"></p>
+      <p class="total"><span id="total"></span><small>Estimate. Pay after the work is done.</small></p>
+      <p class="call">Rather talk? <a href="tel:+12135550142">(213)&nbsp;555-0142</a></p>
+    </div>
+    <form id="form" novalidate>
+      <label for="service">Service<select id="service" name="service"></select></label>
+      <label for="size">Vehicle size<select id="size" name="size"></select></label>
+      <label for="area">Neighborhood<select id="area" name="area"></select></label>
+      <label for="day">Day<select id="day" name="day"></select></label>
+      <label for="name">Name<input id="name" name="name" autocomplete="name" required placeholder="Alex Rivera…" aria-describedby="nameErr"><span class="err" id="nameErr" role="alert"></span></label>
+      <label for="phone">Mobile number<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(213) 555-0100…" aria-describedby="phoneErr"><span class="err" id="phoneErr" role="alert"></span></label>
+      <button class="btn big" type="submit">Request this booking</button>
+      <p class="fine">This is a sample site, so nothing is sent.</p>
+    </form>
+    <div class="done" id="done" hidden tabindex="-1"><h3 id="donehead"></h3><p>On a live site, this request would now go to the shop, and they would text you to confirm. Because this is a sample, nothing was sent.</p><button class="btn ghost" id="again" type="button">Change the booking</button></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="mark" translate="no"><span>Fifty</span><span>Fifty</span></p>
+    <p>Mobile car detailing<br>Los Angeles, California</p>
+    <p>Monday to Saturday, 7:30 am to 6 pm<br><a href="tel:+12135550142">(213)&nbsp;555-0142</a></p>
+    <p class="fine">A sample site for a made-up business. Car images rendered in Blender from “<a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a>” by Khronos Group, <a href="https://creativecommons.org/licenses/by/4.0/">CC&nbsp;BY&nbsp;4.0</a>, with changed paint, dirt, foam and setting.</p>
+  </div>
+</footer>
+<script src="lib/gsap.min.js"></script>
+<script src="lib/ScrollTrigger.min.js"></script>
+<script src="lib/lenis.min.js"></script>
+<script src="main.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
