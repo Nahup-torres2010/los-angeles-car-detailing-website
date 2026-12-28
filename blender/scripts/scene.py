@@ -6,8 +6,27 @@ def lin(h):
     return tuple(((x/12.92) if x<=.04045 else ((x+.055)/1.055)**2.4) for x in c)+(1,)
 WALL='#2f9fca'; PAINT='#7d0410'
 bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.ops.import_scene.gltf(filepath='../car/car.glb')
+CAR=os.environ.get('CAR','vette')
+PAINT=os.environ.get('PAINT','#8f000a' if CAR=='vette' else PAINT)
+bpy.ops.import_scene.gltf(filepath={'concept':'../car/car.glb','vette':'../car/corvette.glb'}[CAR])
 scn=bpy.context.scene
+def fit_vette():
+    """scale to 4.49 m, centre, sit on the ground, and use the names the rest of the script expects"""
+    bpy.context.view_layer.update()
+    ms=[o for o in scn.objects if o.type=='MESH']; mat=lambda o:o.data.materials[0].name if o.data.materials else ''
+    for o in ms:
+        if mat(o) in ('Shadow','Plate','Logo') or o.name in ('Object_134','Object_138'): o.name='License_'+o.name   # badges, plate, fake shadow
+        elif mat(o) in ('material','TintedGlass'): o.name='Body_'+o.name
+    P=[o.matrix_world@Vector(q) for o in ms if not o.name.startswith('License') for q in o.bound_box]
+    lo=[min(p[i] for p in P) for i in range(3)]; hi=[max(p[i] for p in P) for i in range(3)]; k=4.49/(hi[1]-lo[1])
+    e=bpy.data.objects.new('fit',None); scn.collection.objects.link(e)
+    for o in list(scn.objects):
+        if o.parent is None and o is not e: o.parent=e
+    e.scale=(k,)*3; e.location=(-k*(lo[0]+hi[0])/2,-k*(lo[1]+hi[1])/2-.08,-k*lo[2]); bpy.context.view_layer.update()
+    for a,b in {'material':'Paint 1','Glass.001':'ClearLens','Glass':'ClearLens2','Glass_Red':'RedLens','TintedGlass':'Glass'}.items():
+        if a in bpy.data.materials: bpy.data.materials[a].name=b
+    print('FIT',k,lo,hi)
+if CAR=='vette': fit_vette()
 ctl={}
 class N:
     """tiny node helper"""
@@ -89,7 +108,11 @@ def paint(name,hexc,metal,rough):
     n.set(b.inputs['Base Color'],mix.outputs[2])
     for k,v in {'Metallic':metal,'Roughness':rough,'Coat Weight':1.0,'Coat Roughness':.015,'Coat IOR':1.6}.items(): n.set(b.inputs[k],v)
     beads(n,b); return m
-P1=paint('P1',PAINT,.75,.32); P2=paint('P2','#15181c',.6,.35)
+def chrome(name,hexc):
+    """tinted chrome: near-mirror metal, thin clear coat, darker at grazing angles"""
+    m=paint(name,hexc,.88,.1); b=[x for x in m.node_tree.nodes if x.type=='BSDF_PRINCIPLED'][0]
+    b.inputs['Coat Weight'].default_value=.15; return m
+P1=chrome('P1',PAINT) if CAR=='vette' else paint('P1',PAINT,.75,.32); P2=paint('P2','#15181c',.6,.35)
 for mt in list(bpy.data.materials):
     nm=mt.name
     if nm.startswith('Paint 1'): mt.user_remap(P1)
@@ -105,6 +128,14 @@ for o in car:
 rub,_n,_b=newmat('Rubber'); _b.inputs['Base Color'].default_value=(.012,.012,.013,1); _b.inputs['Roughness'].default_value=.55
 for mt in list(bpy.data.materials):
     if mt.name=='Tireside': mt.user_remap(rub)
+if CAR=='vette':
+    rim=bpy.data.materials['material_14'].node_tree.nodes; rb=[x for x in rim if x.type=='BSDF_PRINCIPLED'][0]
+    for k,v in {'Base Color':(.13,.135,.145,1),'Metallic':.9,'Roughness':.3}.items(): rb.inputs[k].default_value=v
+    import bmesh   # plain caps over the wheel-centre logos
+    for wy in (-1.426,1.289):
+        for sx in (-1,1):
+            bm=bmesh.new(); bmesh.ops.create_cone(bm,cap_ends=True,segments=48,radius1=.047,radius2=.041,depth=.022,matrix=Matrix.Translation((sx*.918,wy,.352))@Matrix.Rotation(sx*math.pi/2,4,'Y'))
+            me=bpy.data.meshes.new('cap'); bm.to_mesh(me); bm.free(); me.materials.append(bpy.data.materials['material_14']); o=bpy.data.objects.new('WheelCap',me); scn.collection.objects.link(o); car.append(o)
 used={s.material for o in car if not o.name.startswith('Interior') for s in o.material_slots if s.material}
 print(sorted(m.name for m in used))
 for m in used: dust_wrap(m,.55 if m is gl else 1.0)
@@ -264,10 +295,14 @@ def seqstate(t):
     A,B=-3.1,3.1; L=lambda k:A+(B-A)*k
     clean=L(f(.42,.68)); state(clean=clean,dry=L(f(.72,.93)),foam_on=L(f(.06,.36)),foam_off=clean-.1,puddle=f(.42,.62)*.9)
 def seqcam(t):
-    s=t*t*(3-2*t); orbit(42-66*s,9.0-.6*math.sin(math.pi*t),1.35+.5*math.sin(math.pi*t),(0,-.1,.98),52)
+    s=t*t*(3-2*t); orbit(42-66*s,9.0-.6*math.sin(math.pi*t),1.35+.5*math.sin(math.pi*t),(0,-.1,.98),SL)
 
-def hero(): orbit(38,9.5,1.25,(0,-.1,1.15),52,sx=-.125,sy=.0)
-def herom(): orbit(38,9.5,1.25,(0,-.1,1.15),65,sx=0,sy=.37)
-def dropcam(): look((1.42,-3.05,1.16),(.5,-1.98,.72),85,dof=(1.46,7))
+def hero(): orbit(38,9.5,1.25,(0,-.1,1.15),HL,sx=-.125,sy=.0)
+def herom(): orbit(38,9.5,1.25,(0,-.1,1.15),HM,sx=0,sy=.37)
+HL,HM,SL=(55,70,55) if CAR=='vette' else (52,65,52)
+DROP=(-1.5,.42,.55,2900) if CAR=='vette' else (-1.98,.5,.5,2600)
+def dropcam():
+    if CAR=='vette': look((1.5,-2.75,1.32),(.5,-1.5,.76),80,dof=(1.62,8))
+    else: look((1.42,-3.05,1.16),(.5,-1.98,.72),85,dof=(1.46,7))
 def topcam():
     strip.hide_render=True; co.location=(0,.0,12); co.rotation_euler=(0,0,math.radians(90)); cam.lens=50; cam.shift_x=cam.shift_y=0; cam.dof.use_dof=False

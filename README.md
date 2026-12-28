@@ -39,8 +39,11 @@ python r_seq.py
 sh to_webp.sh
 ```
 
+Set `PAINT` to change the color, for example `PAINT='#101114' python r_stills.py hero`. Set `CAR=concept` to use the first car.
+
 ## Credits
 
-- Car model: "[Car Concept](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept)" by Khronos Group, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The pictures change its paint, dirt, foam and setting. Keep this credit, and the one in the site footer.
+- Car model on the site: "[Corvette Stingray](https://sketchfab.com/3d-models/corvette-stingray-edabade6d6074197ba73a52809e398a4)" by [Harri3D](https://sketchfab.com/harrisondorn), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The pictures change its paint and wheels, remove the badges, and add dirt, foam and a setting. Keep this credit, and the one in the site footer. Not connected with Chevrolet or General Motors.
+- First car, still in `blender/car/car.glb`: "[Car Concept](https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept)" by Khronos Group, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Fonts: Anybody and Instrument Sans, SIL Open Font License (texts in `fonts/`).
 - [GSAP](https://gsap.com/standard-license) and [Lenis](https://github.com/darkroomengineering/lenis).
